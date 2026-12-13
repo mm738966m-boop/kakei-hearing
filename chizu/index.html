@@ -136,6 +136,8 @@ table{width:100%;border-collapse:collapse;margin-top:10px;font-size:17px}th,td{p
 <div class="q" data-k="work" data-c="55,60,65,70" data-u="歳"><div class="t">何歳ごろまで働きたいですか？</div></div>
 <div class="q" data-k="old" data-c="20,25,28,30,35" data-u="万円"><div class="t">老後の、毎月の生活費</div><div class="hint">いまの生活費ではなく、お仕事を終えたあとの分です。<br>いまの物価で考えてOKです。<br>賃貸の方は、家賃も入れてください。</div></div>
 <div class="q" data-k="tai" data-c="0,500,1000,1500,2000" data-u="万円"><div class="t">退職金の見込み</div><div class="hint">なければ0で。</div></div>
+<div class="q" data-k="nen1" data-c="7,10,15,18,20" data-u="万円"><div class="t">ご本人の年金（月）</div><div class="hint">65歳からの見込みです。<br>わからなければ、仮の金額で計算します。<br>50歳より前の「ねんきん定期便」は、これまでの分だけの金額なので「わからない」で大丈夫です。</div></div>
+<div class="q" data-k="nen2" data-c="7,10,15,18,20" data-u="万円" hidden><div class="t">配偶者の方の年金（月）</div><div class="hint">こちらも、わからなければ「わからない」で。</div></div>
 <h3 class="sec">さいごに、お気持ちを</h3>
 <div class="q"><div class="t">大事にしたいこと</div><div class="hint">いくつでも選べます。</div><div class="chips" id="wish"></div></div>
 <div class="q"><div class="t">ひとこと</div><div class="hint">気になっていることがあれば、どうぞ。</div><div class="row"><textarea id="ask" maxlength="350"></textarea></div></div>
@@ -189,7 +191,7 @@ function draw(kids){
   $('uchi').querySelectorAll('input').forEach(i=>{const v=S.u[i.dataset.u]||'';if(i.value!==v)i.value=v});
   if(kids)$('kids').innerHTML=S.kids.map((a,i)=>'<div class="kid"><input type="number" inputmode="numeric" min="0" max="40" data-i="'+i+'" value="'+esc(a)+'" aria-label="お子さま'+(i+1)+'の年齢"><span class="u">歳</span><button type="button" data-x="'+i+'">消す</button></div>').join('').replace(/data-x="0"/,'data-x="00"');
   document.querySelectorAll('.q[data-k]').forEach(q=>{const v=S.v[q.dataset.k]||'',i=q.querySelector('input'),t=v==='unk'?'':v;if(i.value!==t)i.value=t;q.querySelectorAll('.chips button').forEach(b=>b.classList.toggle('sel',b.dataset.v===v))});
-  document.querySelector('[data-k=jukyo]').hidden=!/loan|rent/.test(S.home);['loanEnd','bonus'].forEach(k=>document.querySelector('[data-k='+k+']').hidden=S.home!=='loan');$('juHint').hidden=S.home!=='loan';
+  document.querySelector('[data-k=jukyo]').hidden=!/loan|rent/.test(S.home);['loanEnd','bonus'].forEach(k=>document.querySelector('[data-k='+k+']').hidden=S.home!=='loan');$('juHint').hidden=S.home!=='loan';document.querySelector('[data-k=nen2]').hidden=S.noSp||S.sp==='';
   const bo=bonus(),jm=num(S.v.jukyo);$('narasu').hidden=!(bo&&jm!==null);$('narasu').innerHTML='12か月でならすと、<b>月 約'+r1((jm||0)+bo/12)+'万円</b>です。<br>地図は、この金額で計算します。';
   $('home').querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.dataset.v===S.home));
   $('sonae').querySelectorAll('.chips').forEach(c=>c.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',S.so[c.dataset.s]===b.dataset.v)));
@@ -214,7 +216,7 @@ function model(){
   m.live=g('live',two?25:18,'毎月の生活費');m.left=g('left',0,'毎月の積立に回せるお金');m.cash=g('chokin',0,'貯金');m.inv=g('inv',0,'NISA・投資');m.dc=g('dc',0,'iDeCo・企業型の年金');
   m.work=Math.max(g('work',65,'何歳まで働くか'),age);m.old=g('old',two?28:20,'老後の生活費');m.tai=g('tai',0,'退職金');
   m.ju=/loan|rent/.test(S.home)?r1(g('jukyo',0,'家賃・ローン')+bonus()/12):0;if(S.home==='loan'&&S.v.bonus==='unk')kari.push('ローンのボーナス払い');m.loanEnd=S.home==='loan'?g('loanEnd',65,'ローンが終わる年齢'):0;
-  m.p1=two?15:14;m.p2=two?8:0;m.kari=kari;return m}
+  const n1=num(S.v.nen1),n2=two?num(S.v.nen2):0;m.p1=n1===null?(two?15:14):n1;m.p2=n2===null?8:n2;m.k1=n1===null;m.k2=n2===null;m.kari=kari;return m}
 function sim(m,grow,r){ // grow＝毎月の分のうち育てる割合
   let c=m.cash,v=m.inv+m.dc;const out=[{a:m.age,x:c+v}];
   for(let t=0;m.age+t<95;t++){const a=m.age+t,f=Math.pow(1.02,t),fp=Math.pow(1.012,t);
@@ -228,6 +230,7 @@ function sim(m,grow,r){ // grow＝毎月の分のうち育てる割合
     if(c+v<=0){c=0;v=0}
     out.push({a:a+1,x:c+v})}
   return out}
+const nk=(v,k)=>'月'+v+'万円'+(k?'（仮）':'')+'で計算しています';
 const man=n=>{n=Math.round(n/10)*10;return n>=10000?Math.floor(n/10000)+'億'+(n%10000?(n%10000).toLocaleString()+'万':'')+'円':n.toLocaleString()+'万円'};
 function chart(A,B,m){const W=600,H=330,L=64,R=14,T=16,Bm=44,x0=m.age,x1=95,mx=Math.max(100,...A.map(p=>p.x),...B.map(p=>p.x));
   const st=[50,100,200,500,1000,2000,2500,5000,10000,20000,50000,100000].find(s=>mx/s<=4.5)||200000,top=Math.ceil(mx/st)*st;
@@ -241,28 +244,29 @@ function render(){
   const m=model(),A=sim(m,0,0),B=sim(Object.assign({},m,{left:m.left+add,work:m.work+more}),.5,rate),at=(d,a)=>{const p=d.find(q=>q.a===a);return !p?'—':p.x<10?'<span class="fix">整える所</span>':man(p.x)},Y=new Date().getFullYear(),ev=[[m.age,'いま','ここから始まります',0]];
   m.kids.forEach((k,i)=>{const n=m.kids.length>1?(i+1)+'人目のお子さま':'お子さま';if(k<=15)ev.push([m.age+15-k,n+'が高校へ','学費が少しずつ増えるころ',0]);if(k<=18)ev.push([m.age+18-k,n+'が18歳','進学なら、学費がいちばんかかる4年間',1]);else if(k<22)ev.push([m.age,n+'が在学中のころ','学費がかかる時期',1])});
   if(S.home==='loan'&&m.loanEnd>m.age)ev.push([m.loanEnd,'住宅ローンが終わる','毎月の出費が軽くなります',0]);
-  if(m.work>m.age)ev.push([m.work,'お仕事のひと区切り',m.tai?'退職金を受け取るころ':'暮らし方が変わるころ',1]);
-  if(m.age<65)ev.push([65,'ご本人の年金が始まる','65歳から受け取る場合',0]);
-  if(m.two&&m.sp<65)ev.push([m.age+65-m.sp,'配偶者の方の年金が始まる','65歳から受け取る場合',0]);
+  if(m.work>m.age)ev.push([m.work,'お仕事のひと区切り',m.tai?'退職金 '+man(m.tai)+'を受け取るころ':'暮らし方が変わるころ',1]);
+  if(m.age<65)ev.push([65,'ご本人の年金が始まる',nk(m.p1,m.k1),0]);
+  if(m.two&&m.sp<65)ev.push([m.age+65-m.sp,'配偶者の方の年金が始まる',nk(m.p2,m.k2),0]);
   ev.sort((a,b)=>a[0]-b[0]);
   const marks=[65,75,85,95].filter(a=>a>m.age),st={y:['','ある'],n:['no','これから考える'],q:['q0','次回いっしょに確認']};
-  const todo=[];if(SONAE.some(s=>S.so[s[0]]==='y'))todo.push('いまの備えの中身（証券があれば、お手元に）');if(SONAE.some(s=>!S.so[s[0]]||S.so[s[0]]==='q'))todo.push('「？」だった備えがあるかどうか');todo.push('年金の見込み額（ねんきん定期便があれば、お手元に）');if(m.kari.length)todo.push('仮の数字で置いた所：'+m.kari.join('、'));if(m.kids.some(k=>k<18))todo.push('お子さまの進学のイメージ');
+  const todo=[];if(SONAE.some(s=>S.so[s[0]]==='y'))todo.push('いまの備えの中身（証券があれば、お手元に）');if(SONAE.some(s=>!S.so[s[0]]||S.so[s[0]]==='q'))todo.push('「？」だった備えがあるかどうか');if(m.k1||m.k2)todo.push('年金の見込み額（ねんきん定期便があれば、お手元に）');if(m.kari.length)todo.push('仮の数字で置いた所：'+m.kari.join('、'));if(m.kids.some(k=>k<18))todo.push('お子さまの進学のイメージ');
   $('map').innerHTML='<div class="hero"><div><span class="tag">たたき台</span><h1><span style="display:inline-block">'+esc(S.name.trim())+'</span><span style="display:inline-block">さんの</span><br>お金の地図</h1><p>'+(S.wish.length?'大事にしたいこと<br><b>'+S.wish.map(esc).join('・')+'</b>':'ここから一緒に仕上げていきます。')+'</p></div><img src="../mascot_point.webp" alt=""></div>'
   +'<div class="card"><h2>これからの道のり</h2><ul class="tl">'+ev.map(e=>'<li class="'+(e[3]?'g':'')+'"><span class="y">'+(Y+e[0]-m.age)+'年ごろ・ご本人'+e[0]+'歳</span><b>'+e[1]+'</b><br>'+e[2]+'</li>').join('')+'</ul></div>'
   +'<div class="card"><h2>使えるお金の、これから</h2><p class="hint">貯金と投資の合計です（万円）。<br>下のボタンを押すと、緑の線が動きます。</p>'+chart(A,B,m)+'<div class="leg"><span><i class="a"></i>いまのまま</span><span><i></i>少し整えた場合</span></div>'+lev('毎月の積立をふやす','add',add,[[0,'そのまま'],[2,'＋2万円'],[4,'＋4万円']])+lev('働く期間をのばす','more',more,[[0,'そのまま'],[3,'＋3年'],[5,'＋5年']])+lev('育つ速さ（年）','rate',rate,[[1,'1%'],[3,'3%'],[5,'5%']])
   +'<table><tr><th>年齢</th><th>いまのまま</th><th>少し整えた場合</th></tr>'+marks.map(a=>'<tr><td>'+a+'歳</td><td>'+at(A,a)+'</td><td>'+at(B,a)+'</td></tr>').join('')+'</table><p class="note">「少し整えた場合」は、毎月の積立の半分を投資で育てた計算です。<br>「整える所」は、この数字のままだと貯えが足りなくなる年です。<br>どこを整えるとよいかは、次回いっしょに見ます。</p></div>'
+  +(()=>{const p=r1(m.p1+m.p2),d=r1(m.old-p),row=(a,b)=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>',k=x=>x?'（仮）':'';return '<div class="card"><h2>老後の、毎月のお金</h2><p class="hint">'+(m.two?'お二人とも':'')+'年金が始まったあとの、1か月です。<br>いまの物価で考えています。</p><table>'+row('ご本人の年金'+k(m.k1),m.p1+'万円')+(m.two?row('配偶者の年金'+k(m.k2),m.p2+'万円'):'')+row('毎月の生活費'+k(num(S.v.old)===null),m.old+'万円')+'</table><p class="ok">'+(d>0?'毎月 <b>約'+d+'万円</b>を、貯えから使っていく計算です。':'毎月の生活費は、年金でまかなえる計算です。')+'</p></div>'})()
   +'<div class="card"><h2>いまの備えの地図</h2><div class="grid">'+SONAE.map(s=>{const z=st[S.so[s[0]]||'q'];return '<div class="m '+z[0]+'"><b>'+s[1]+'</b><span>'+z[1]+'</span></div>'}).join('')+'</div></div>'
   +'<div class="card"><h2>次回、一緒に見ること</h2><ul style="margin:8px 0 0;padding-left:1.2em">'+todo.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>'
-  +'<p class="note">この地図は、入れていただいた数字からの目安です。<br>将来の金額をお約束するものではありません。<br>投資は値下がりして、元の金額を下回ることもあります。<br>置いた前提：物価は年2%上がる／預金の金利は年0.3%（「いまのまま」の投資分は増減なし）／年金は'+(m.two?'ご本人 月15万円・配偶者の方 月8万円':'月14万円')+'（仮）／進学の費用は1人 年110万円を4年間（仮）／税金や手数料は入れていません。</p><p class="note">作成：fulfull株式会社</p>';
+  +'<p class="note">この地図は、入れていただいた数字からの目安です。<br>将来の金額をお約束するものではありません。<br>投資は値下がりして、元の金額を下回ることもあります。<br>置いた前提：物価は年2%上がる／預金の金利は年0.3%（「いまのまま」の投資分は増減なし）／年金は'+(m.two?'ご本人 月'+m.p1+'万円'+(m.k1?'（仮）':'')+'・配偶者の方 月'+m.p2+'万円'+(m.k2?'（仮）':''):'月'+m.p1+'万円'+(m.k1?'（仮）':''))+'、65歳から／進学の費用は1人 年110万円を4年間（仮）／税金や手数料は入れていません。</p><p class="note">作成：fulfull株式会社</p>';
   $('map').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const v=+b.dataset.r;if(b.dataset.l==='rate')rate=v;else if(b.dataset.l==='add')add=v;else more=v;const y=scrollY;render();scrollTo(0,y)}}
 const lev=(t,k,now,o)=>'<div class="lev"><b>'+t+'</b><div class="chips">'+o.map(x=>'<button type="button" data-l="'+k+'" data-r="'+x[0]+'" class="'+(x[0]===now?'sel':'')+'">'+x[1]+'</button>').join('')+'</div></div>';
 
 // 送信：家計の入力シートと同じ受け口。専用の列がない項目は「ひとこと」に入れる
 function payload(){const m=model(),n=k=>S.v[k]==='unk'?undefined:(num(S.v[k])===null?undefined:S.v[k]),T=k=>S.v[k]==='unk'||!S.v[k]?'わからない':S.v[k];
   const so={y:'ある',n:'ない',q:'？'},HM={loan:'持ち家ローンあり',own:'持ち家ローンなし',rent:'賃貸',other:'社宅・実家など'};
-  const later=[['chokin','chokin'],['inv','kaishanisa'],['dc','dc'],['tai','taishoku'],['work','hataraku'],['jukyo','jukyo']].filter(x=>S.v[x[0]]==='unk').map(x=>x[1]);
-  const memo=['【地図版】ご本人'+m.age+'歳／配偶者'+(m.two?m.sp+'歳':'なし')+'／お子さま'+(m.kids.length?m.kids.join('・')+'歳':'なし'),'生活費（住居費のぞく・月）'+T('live')+'／積立に回せる（月）'+T('left')+'／老後の生活費（月）'+T('old'),'住まい：'+(HM[S.home]||'—')+(S.home==='loan'?'（月'+T('jukyo')+'＋ボーナス払い年'+(S.v.bonus?T('bonus'):'—')+'／'+T('loanEnd')+'歳で完済）':''),'備え：'+SONAE.map(s=>s[1]+'='+(so[S.so[s[0]]]||'—')).join('／'),'大事：'+(S.wish.join('・')||'—'),'同意：'+VER,S.ask.trim()?'ひとこと：'+S.ask.trim():''].filter(Boolean).join('\n');
-  return {name:S.name.trim(),website:$('website').value,memo,later,src:location.href.split(/[?#]/)[0],...S.u,jukyo:m.ju&&n('jukyo')!==undefined?String(m.ju):undefined,chokin:n('chokin'),dc:n('dc'),kaishanisa:n('inv'),taishoku:n('tai'),hataraku:n('work')}}
+  const later=[['chokin','chokin'],['inv','kaishanisa'],['dc','dc'],['tai','taishoku'],['work','hataraku'],['jukyo','jukyo'],['nen1','nenkin1'],['nen2','nenkin2']].filter(x=>S.v[x[0]]==='unk').map(x=>x[1]);
+  const memo=['【地図版】ご本人'+m.age+'歳／配偶者'+(m.two?m.sp+'歳':'なし')+'／お子さま'+(m.kids.length?m.kids.join('・')+'歳':'なし'),'生活費（住居費のぞく・月）'+T('live')+'／積立に回せる（月）'+T('left')+'／老後の生活費（月）'+T('old')+'／年金（月）ご本人'+T('nen1')+(m.two?'・配偶者'+T('nen2'):''),'住まい：'+(HM[S.home]||'—')+(S.home==='loan'?'（月'+T('jukyo')+'＋ボーナス払い年'+(S.v.bonus?T('bonus'):'—')+'／'+T('loanEnd')+'歳で完済）':''),'備え：'+SONAE.map(s=>s[1]+'='+(so[S.so[s[0]]]||'—')).join('／'),'大事：'+(S.wish.join('・')||'—'),'同意：'+VER,S.ask.trim()?'ひとこと：'+S.ask.trim():''].filter(Boolean).join('\n');
+  return {name:S.name.trim(),website:$('website').value,memo,later,src:location.href.split(/[?#]/)[0],...S.u,jukyo:m.ju&&n('jukyo')!==undefined?String(m.ju):undefined,chokin:n('chokin'),dc:n('dc'),kaishanisa:n('inv'),taishoku:n('tai'),nenkin1:m.k1?undefined:String(r1(m.p1*12)),nenkin2:m.two&&!m.k2?String(r1(m.p2*12)):undefined,hataraku:n('work')}}
 $('make').onclick=async()=>{
   if(!S.name.trim()){cur=1;go(0);bad('qName',true);return}
   if(!okAge(S.age)||(!S.noSp&&!okAge(S.sp))){go(1);bad(okAge(S.age)?'qSp':'qAge',true);return}
