@@ -50,6 +50,8 @@ button{font:inherit;cursor:pointer}
 .kid{display:flex;align-items:center;gap:8px;margin-top:8px}.kid button{border:0;background:none;color:var(--ink2);font-weight:700;font-size:16px;padding:8px}
 .bi{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}.bi:last-child{border:0}
 .bi b{line-height:1.4}.bi .chips{margin:0;flex-wrap:nowrap;gap:6px}.bi .chips button{padding:7px 11px;font-size:16px;white-space:nowrap}
+@media(max-width:520px){#sonae .bi{grid-template-columns:1fr}#sonae .bi .chips button{padding:8px 20px;font-size:17px}}
+.sec{font-size:20px;font-weight:900;color:var(--deep);line-height:1.45;margin:26px 0 0;padding-left:12px;border-left:6px solid var(--goldfill)}
 .nav{display:flex;gap:10px;margin-top:20px}
 .btn{font-size:19px;font-weight:900;padding:14px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--deep);flex:1}
 .btn.main{background:var(--green);border-color:var(--green);color:#fff;flex:2}.btn:disabled{opacity:.6}
@@ -106,7 +108,9 @@ table{width:100%;border-collapse:collapse;margin-top:10px;font-size:17px}th,td{p
 <button type="button" class="more" id="uchiBtn" aria-expanded="false">食費・車代などから足し算する ▼</button>
 <div class="q" id="uchi" hidden></div>
 <div class="q"><div class="t">お住まい</div><div class="chips" id="home"><button type="button" data-v="loan">持ち家（ローンあり）</button><button type="button" data-v="own">持ち家（ローンなし）</button><button type="button" data-v="rent">賃貸</button><button type="button" data-v="other">社宅・実家など</button></div></div>
-<div class="q" data-k="jukyo" data-c="5,8,10,12,15" data-u="万円" hidden><div class="t">家賃・ローン（月）</div></div>
+<div class="q" data-k="jukyo" data-c="5,8,10,12,15" data-u="万円" hidden><div class="t">家賃・ローン（月）</div><div class="hint" id="juHint" hidden>毎月の分だけで大丈夫です。<br>ボーナス払いは、すぐ下に入れられます。</div></div>
+<div class="q" data-k="bonus" data-c="0,10,20,30,40,60" data-u="万円" hidden><div class="t">ボーナス払い（1年の合計）</div><div class="hint">夏10万円・冬10万円なら「20」です。<br>なければ0で。</div></div>
+<p class="ok" id="narasu" hidden style="margin:0 0 12px"></p>
 <div class="q" data-k="loanEnd" data-c="60,65,70,75,80" data-u="歳" hidden><div class="t">ローンが終わるのは、ご本人が何歳のとき？</div></div>
 <div class="q" data-k="left" data-c="0,3,5,10,15,20" data-u="万円"><div class="t">毎月、貯金や積立に回せるお金</div><div class="hint">いま積み立てている分も入れてください。<br>ボーナス分は、月にならしてもOKです。</div></div>
 <div class="nav"><button class="btn" type="button" data-go="1">もどる</button><button class="btn main" type="button" data-go="3">つぎへ</button></div>
@@ -128,9 +132,11 @@ table{width:100%;border-collapse:collapse;margin-top:10px;font-size:17px}th,td{p
 
 <section class="step" data-n="これから">
 <div class="head"><img src="../mascot_base.webp" alt=""><div><h2>これからのこと</h2><p>最後のページです。</p></div></div>
+<h3 class="sec">ここからは、老後のお話です</h3>
 <div class="q" data-k="work" data-c="55,60,65,70" data-u="歳"><div class="t">何歳ごろまで働きたいですか？</div></div>
-<div class="q" data-k="old" data-c="20,25,28,30,35" data-u="万円"><div class="t">そのあとの毎月の生活費</div><div class="hint">いまの物価で考えてOKです。<br>賃貸の方は、家賃も入れてください。</div></div>
+<div class="q" data-k="old" data-c="20,25,28,30,35" data-u="万円"><div class="t">老後の、毎月の生活費</div><div class="hint">いまの生活費ではなく、お仕事を終えたあとの分です。<br>いまの物価で考えてOKです。<br>賃貸の方は、家賃も入れてください。</div></div>
 <div class="q" data-k="tai" data-c="0,500,1000,1500,2000" data-u="万円"><div class="t">退職金の見込み</div><div class="hint">なければ0で。</div></div>
+<h3 class="sec">さいごに、お気持ちを</h3>
 <div class="q"><div class="t">大事にしたいこと</div><div class="hint">いくつでも選べます。</div><div class="chips" id="wish"></div></div>
 <div class="q"><div class="t">ひとこと</div><div class="hint">気になっていることがあれば、どうぞ。</div><div class="row"><textarea id="ask" maxlength="350"></textarea></div></div>
 <div class="q agree" id="qAgree"><ul><li>ご相談と、お金の地図を作るためだけに使います。</li><li>計算のお手伝いにAIを使います。学習には使われない設定です。</li><li>担当者が確かめてから、ご相談でお見せします。</li></ul>
@@ -149,7 +155,7 @@ table{width:100%;border-collapse:collapse;margin-top:10px;font-size:17px}th,td{p
 
 <script>
 const $=id=>document.getElementById(id),API='https://script.google.com/macros/s/AKfycbwT6yYMjkRQPLvWwQWJpJnn3a1cblQnkrD_PQYWxdf4ZW3Elwk5Z5ufIA5XQZlL-a-M/exec',KEY='ff_chizu_v1',VER='2026-12-13地図版';
-const SONAE=[['shibo','万一のとき','家族に残すお金'],['nyuin','入院・手術','治療のお金'],['gan','がん・大きな病気','まとまったお金'],['hatarake','働けないとき','収入の代わり'],['rogo','老後のために貯まるもの','個人年金など']];
+const SONAE=[['shibo','もし亡くなったとき','家族が受け取るお金。生命保険など'],['nyuin','入院・手術をしたとき','医療保険など'],['gan','がん・大きな病気のとき','がん保険など'],['hatarake','病気やケガで長く働けないとき','収入の代わりになる保険など'],['rogo','老後のための備え','個人年金・NISA・iDeCo・投資信託など']];
 const UCHI=[['shokuhi','食費・日用品'],['kounetsu','光熱費・スマホ・ネット'],['kyoiku','塾・習い事・学校'],['kuruma','車・交通'],['sonota','そのほか']];
 const WISH=['わかりやすく、シンプルに','夫婦で一緒に管理したい','子どもの教育費','ゆとりのある老後','働けなくなったときの安心','家族に残すこと','旅行や趣味','早めに仕事を減らす','住まいのこと'];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -183,13 +189,15 @@ function draw(kids){
   $('uchi').querySelectorAll('input').forEach(i=>{const v=S.u[i.dataset.u]||'';if(i.value!==v)i.value=v});
   if(kids)$('kids').innerHTML=S.kids.map((a,i)=>'<div class="kid"><input type="number" inputmode="numeric" min="0" max="40" data-i="'+i+'" value="'+esc(a)+'" aria-label="お子さま'+(i+1)+'の年齢"><span class="u">歳</span><button type="button" data-x="'+i+'">消す</button></div>').join('').replace(/data-x="0"/,'data-x="00"');
   document.querySelectorAll('.q[data-k]').forEach(q=>{const v=S.v[q.dataset.k]||'',i=q.querySelector('input'),t=v==='unk'?'':v;if(i.value!==t)i.value=t;q.querySelectorAll('.chips button').forEach(b=>b.classList.toggle('sel',b.dataset.v===v))});
-  document.querySelector('[data-k=jukyo]').hidden=!/loan|rent/.test(S.home);document.querySelector('[data-k=loanEnd]').hidden=S.home!=='loan';
+  document.querySelector('[data-k=jukyo]').hidden=!/loan|rent/.test(S.home);['loanEnd','bonus'].forEach(k=>document.querySelector('[data-k='+k+']').hidden=S.home!=='loan');$('juHint').hidden=S.home!=='loan';
+  const bo=bonus(),jm=num(S.v.jukyo);$('narasu').hidden=!(bo&&jm!==null);$('narasu').innerHTML='12か月でならすと、<b>月 約'+r1((jm||0)+bo/12)+'万円</b>です。<br>地図は、この金額で計算します。';
   $('home').querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.dataset.v===S.home));
   $('sonae').querySelectorAll('.chips').forEach(c=>c.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',S.so[c.dataset.s]===b.dataset.v)));
   $('wish').querySelectorAll('button').forEach(b=>b.classList.toggle('sel',S.wish.includes(b.textContent)));
   save()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function bad(id,on){$(id).classList.toggle('bad',on);if(on)$(id).scrollIntoView({behavior:'smooth',block:'center'});return on}
+const r1=n=>Math.round(n*10)/10,bonus=()=>S.home==='loan'?num(S.v.bonus)||0:0;
 const okAge=v=>v!==''&&+v>=18&&+v<=90;
 function go(n){
   if(n>0&&cur===0&&bad('qName',!S.name.trim()))return;
@@ -204,8 +212,8 @@ function model(){
   const age=+S.age,two=!S.noSp&&S.sp!=='',sp=+S.sp;
   const m={age,two,sp,kids:S.kids.filter(x=>x!=='').map(Number)};
   m.live=g('live',two?25:18,'毎月の生活費');m.left=g('left',0,'毎月の積立に回せるお金');m.cash=g('chokin',0,'貯金');m.inv=g('inv',0,'NISA・投資');m.dc=g('dc',0,'iDeCo・企業型の年金');
-  m.work=Math.max(g('work',65,'何歳まで働くか'),age);m.old=g('old',two?28:20,'そのあとの生活費');m.tai=g('tai',0,'退職金');
-  m.ju=/loan|rent/.test(S.home)?g('jukyo',0,'家賃・ローン'):0;m.loanEnd=S.home==='loan'?g('loanEnd',65,'ローンが終わる年齢'):0;
+  m.work=Math.max(g('work',65,'何歳まで働くか'),age);m.old=g('old',two?28:20,'老後の生活費');m.tai=g('tai',0,'退職金');
+  m.ju=/loan|rent/.test(S.home)?r1(g('jukyo',0,'家賃・ローン')+bonus()/12):0;if(S.home==='loan'&&S.v.bonus==='unk')kari.push('ローンのボーナス払い');m.loanEnd=S.home==='loan'?g('loanEnd',65,'ローンが終わる年齢'):0;
   m.p1=two?15:14;m.p2=two?8:0;m.kari=kari;return m}
 function sim(m,grow,r){ // grow＝毎月の分のうち育てる割合
   let c=m.cash,v=m.inv+m.dc;const out=[{a:m.age,x:c+v}];
@@ -253,8 +261,8 @@ const lev=(t,k,now,o)=>'<div class="lev"><b>'+t+'</b><div class="chips">'+o.map(
 function payload(){const m=model(),n=k=>S.v[k]==='unk'?undefined:(num(S.v[k])===null?undefined:S.v[k]),T=k=>S.v[k]==='unk'||!S.v[k]?'わからない':S.v[k];
   const so={y:'ある',n:'ない',q:'？'},HM={loan:'持ち家ローンあり',own:'持ち家ローンなし',rent:'賃貸',other:'社宅・実家など'};
   const later=[['chokin','chokin'],['inv','kaishanisa'],['dc','dc'],['tai','taishoku'],['work','hataraku'],['jukyo','jukyo']].filter(x=>S.v[x[0]]==='unk').map(x=>x[1]);
-  const memo=['【地図版】ご本人'+m.age+'歳／配偶者'+(m.two?m.sp+'歳':'なし')+'／お子さま'+(m.kids.length?m.kids.join('・')+'歳':'なし'),'生活費（住居費のぞく・月）'+T('live')+'／積立に回せる（月）'+T('left')+'／老後の生活費（月）'+T('old'),'住まい：'+(HM[S.home]||'—')+(S.home==='loan'?'（'+T('loanEnd')+'歳で完済）':''),'備え：'+SONAE.map(s=>s[1]+'='+(so[S.so[s[0]]]||'—')).join('／'),'大事：'+(S.wish.join('・')||'—'),'同意：'+VER,S.ask.trim()?'ひとこと：'+S.ask.trim():''].filter(Boolean).join('\n');
-  return {name:S.name.trim(),website:$('website').value,memo,later,src:location.href.split(/[?#]/)[0],...S.u,jukyo:m.ju?n('jukyo'):undefined,chokin:n('chokin'),dc:n('dc'),kaishanisa:n('inv'),taishoku:n('tai'),hataraku:n('work')}}
+  const memo=['【地図版】ご本人'+m.age+'歳／配偶者'+(m.two?m.sp+'歳':'なし')+'／お子さま'+(m.kids.length?m.kids.join('・')+'歳':'なし'),'生活費（住居費のぞく・月）'+T('live')+'／積立に回せる（月）'+T('left')+'／老後の生活費（月）'+T('old'),'住まい：'+(HM[S.home]||'—')+(S.home==='loan'?'（月'+T('jukyo')+'＋ボーナス払い年'+(S.v.bonus?T('bonus'):'—')+'／'+T('loanEnd')+'歳で完済）':''),'備え：'+SONAE.map(s=>s[1]+'='+(so[S.so[s[0]]]||'—')).join('／'),'大事：'+(S.wish.join('・')||'—'),'同意：'+VER,S.ask.trim()?'ひとこと：'+S.ask.trim():''].filter(Boolean).join('\n');
+  return {name:S.name.trim(),website:$('website').value,memo,later,src:location.href.split(/[?#]/)[0],...S.u,jukyo:m.ju&&n('jukyo')!==undefined?String(m.ju):undefined,chokin:n('chokin'),dc:n('dc'),kaishanisa:n('inv'),taishoku:n('tai'),hataraku:n('work')}}
 $('make').onclick=async()=>{
   if(!S.name.trim()){cur=1;go(0);bad('qName',true);return}
   if(!okAge(S.age)||(!S.noSp&&!okAge(S.sp))){go(1);bad(okAge(S.age)?'qSp':'qAge',true);return}
