@@ -102,7 +102,9 @@ table{width:100%;border-collapse:collapse;margin-top:10px;font-size:17px}th,td{p
 
 <section class="step" data-n="毎月のお金">
 <div class="head"><img src="../mascot_point.webp" alt=""><div><h2>毎月のお金</h2><p>だいたいの金額で大丈夫です。</p></div></div>
-<div class="q" data-k="live" data-c="15,20,25,30,35,40" data-u="万円"><div class="t">毎月の生活費</div><div class="hint">家賃・住宅ローンはのぞいた金額です。</div></div>
+<div class="q" data-k="live" data-c="15,20,25,30,35,40" data-u="万円"><div class="t">毎月の生活費</div><div class="hint">家賃・住宅ローンはのぞいた金額です。<br>食費や車代から足し算もできます。</div></div>
+<button type="button" class="more" id="uchiBtn" aria-expanded="false">食費・車代などから足し算する ▼</button>
+<div class="q" id="uchi" hidden></div>
 <div class="q"><div class="t">お住まい</div><div class="chips" id="home"><button type="button" data-v="loan">持ち家（ローンあり）</button><button type="button" data-v="own">持ち家（ローンなし）</button><button type="button" data-v="rent">賃貸</button><button type="button" data-v="other">社宅・実家など</button></div></div>
 <div class="q" data-k="jukyo" data-c="5,8,10,12,15" data-u="万円" hidden><div class="t">家賃・ローン（月）</div></div>
 <div class="q" data-k="loanEnd" data-c="60,65,70,75,80" data-u="歳" hidden><div class="t">ローンが終わるのは、ご本人が何歳のとき？</div></div>
@@ -148,18 +150,22 @@ table{width:100%;border-collapse:collapse;margin-top:10px;font-size:17px}th,td{p
 <script>
 const $=id=>document.getElementById(id),API='https://script.google.com/macros/s/AKfycbwT6yYMjkRQPLvWwQWJpJnn3a1cblQnkrD_PQYWxdf4ZW3Elwk5Z5ufIA5XQZlL-a-M/exec',KEY='ff_chizu_v1',VER='2026-12-13地図版';
 const SONAE=[['shibo','万一のとき','家族に残すお金'],['nyuin','入院・手術','治療のお金'],['gan','がん・大きな病気','まとまったお金'],['hatarake','働けないとき','収入の代わり'],['rogo','老後のために貯まるもの','個人年金など']];
-const WISH=['子どもの教育費','ゆとりのある老後','働けなくなったときの安心','家族に残すこと','旅行や趣味','早めに仕事を減らす','住まいのこと'];
+const UCHI=[['shokuhi','食費・日用品'],['kounetsu','光熱費・スマホ・ネット'],['kyoiku','塾・習い事・学校'],['kuruma','車・交通'],['sonota','そのほか']];
+const WISH=['わかりやすく、シンプルに','夫婦で一緒に管理したい','子どもの教育費','ゆとりのある老後','働けなくなったときの安心','家族に残すこと','旅行や趣味','早めに仕事を減らす','住まいのこと'];
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const num=v=>v===''||v==null||isNaN(+v)||+v<0?null:+v;
-let S={name:'',age:'',sp:'',noSp:false,kids:[],v:{},home:'',so:{},wish:[],ask:''},cur=0,rate=3,add=0,more=0;
+let S={name:'',age:'',sp:'',noSp:false,kids:[],v:{},home:'',so:{},wish:[],ask:'',u:{}},cur=0,rate=3,add=0,more=0;
 const steps=[...document.querySelectorAll('.step')];
 $('prog').innerHTML=steps.slice(1).map(()=>'<span></span>').join('');
 
 // 金額の欄を作る（v[k] が 'unk' なら「わからない」）
 document.querySelectorAll('.q[data-k]').forEach(q=>{const k=q.dataset.k;
   q.insertAdjacentHTML('beforeend','<div class="row"><input type="number" inputmode="decimal" min="0" aria-label="'+q.querySelector('.t').textContent+'"><span class="u">'+q.dataset.u+'</span></div><div class="chips">'+q.dataset.c.split(',').map(x=>'<button type="button" data-v="'+x+'">'+x+'</button>').join('')+'<button type="button" class="na" data-v="unk">わからない</button></div>');
-  const i=q.querySelector('input');i.oninput=()=>{S.v[k]=i.value;draw()};
-  q.querySelector('.chips').onclick=e=>{const b=e.target.closest('button');if(b){S.v[k]=S.v[k]===b.dataset.v?'':b.dataset.v;draw()}}});
+  const i=q.querySelector('input');i.oninput=()=>{S.v[k]=i.value;if(k==='live')S.u={};draw()};
+  q.querySelector('.chips').onclick=e=>{const b=e.target.closest('button');if(b){S.v[k]=S.v[k]===b.dataset.v?'':b.dataset.v;if(k==='live')S.u={};draw()}}});
+$('uchi').innerHTML='<div class="t">1か月の内訳</div><p class="hint">わかる所だけで大丈夫です。<br>合計が、上の「毎月の生活費」に入ります。</p>'+UCHI.map(x=>'<div class="bi"><b>'+x[1]+'</b><div class="row" style="margin:0"><input type="number" inputmode="decimal" min="0" data-u="'+x[0]+'" aria-label="'+x[1]+'" style="width:96px"><span class="u">万円</span></div></div>').join('');
+$('uchiBtn').onclick=()=>{const o=$('uchi').hidden;$('uchi').hidden=!o;$('uchiBtn').setAttribute('aria-expanded',o)};
+$('uchi').oninput=e=>{S.u[e.target.dataset.u]=e.target.value;const a=UCHI.map(x=>num(S.u[x[0]])).filter(n=>n!==null);S.v.live=a.length?String(Math.round(a.reduce((x,y)=>x+y,0)*10)/10):'';draw()};
 $('sonae').innerHTML=SONAE.map(s=>'<div class="bi"><div><b>'+s[1]+'</b><div class="hint">'+s[2]+'</div></div><div class="chips" data-s="'+s[0]+'"><button type="button" data-v="y">ある</button><button type="button" data-v="n">ない</button><button type="button" class="na" data-v="q">？</button></div></div>').join('')+'<p class="hint" style="margin-top:8px">「？」は、わからないときに。</p>';
 $('sonae').onclick=e=>{const b=e.target.closest('button');if(b){S.so[b.parentNode.dataset.s]=b.dataset.v;draw()}};
 $('wish').innerHTML=WISH.map(w=>'<button type="button">'+w+'</button>').join('');
@@ -174,6 +180,7 @@ $('more').onclick=()=>{const o=$('detail').hidden;$('detail').hidden=!o;$('more'
 function draw(kids){
   ['name','age','sp','ask'].forEach(k=>{if($(k).value!==String(S[k]))$(k).value=S[k]});
   $('noSp').classList.toggle('sel',S.noSp);
+  $('uchi').querySelectorAll('input').forEach(i=>{const v=S.u[i.dataset.u]||'';if(i.value!==v)i.value=v});
   if(kids)$('kids').innerHTML=S.kids.map((a,i)=>'<div class="kid"><input type="number" inputmode="numeric" min="0" max="40" data-i="'+i+'" value="'+esc(a)+'" aria-label="お子さま'+(i+1)+'の年齢"><span class="u">歳</span><button type="button" data-x="'+i+'">消す</button></div>').join('').replace(/data-x="0"/,'data-x="00"');
   document.querySelectorAll('.q[data-k]').forEach(q=>{const v=S.v[q.dataset.k]||'',i=q.querySelector('input'),t=v==='unk'?'':v;if(i.value!==t)i.value=t;q.querySelectorAll('.chips button').forEach(b=>b.classList.toggle('sel',b.dataset.v===v))});
   document.querySelector('[data-k=jukyo]').hidden=!/loan|rent/.test(S.home);document.querySelector('[data-k=loanEnd]').hidden=S.home!=='loan';
@@ -247,7 +254,7 @@ function payload(){const m=model(),n=k=>S.v[k]==='unk'?undefined:(num(S.v[k])===
   const so={y:'ある',n:'ない',q:'？'},HM={loan:'持ち家ローンあり',own:'持ち家ローンなし',rent:'賃貸',other:'社宅・実家など'};
   const later=[['chokin','chokin'],['inv','kaishanisa'],['dc','dc'],['tai','taishoku'],['work','hataraku'],['jukyo','jukyo']].filter(x=>S.v[x[0]]==='unk').map(x=>x[1]);
   const memo=['【地図版】ご本人'+m.age+'歳／配偶者'+(m.two?m.sp+'歳':'なし')+'／お子さま'+(m.kids.length?m.kids.join('・')+'歳':'なし'),'生活費（住居費のぞく・月）'+T('live')+'／積立に回せる（月）'+T('left')+'／老後の生活費（月）'+T('old'),'住まい：'+(HM[S.home]||'—')+(S.home==='loan'?'（'+T('loanEnd')+'歳で完済）':''),'備え：'+SONAE.map(s=>s[1]+'='+(so[S.so[s[0]]]||'—')).join('／'),'大事：'+(S.wish.join('・')||'—'),'同意：'+VER,S.ask.trim()?'ひとこと：'+S.ask.trim():''].filter(Boolean).join('\n');
-  return {name:S.name.trim(),website:$('website').value,memo,later,src:location.href.split(/[?#]/)[0],jukyo:m.ju?n('jukyo'):undefined,chokin:n('chokin'),dc:n('dc'),kaishanisa:n('inv'),taishoku:n('tai'),hataraku:n('work')}}
+  return {name:S.name.trim(),website:$('website').value,memo,later,src:location.href.split(/[?#]/)[0],...S.u,jukyo:m.ju?n('jukyo'):undefined,chokin:n('chokin'),dc:n('dc'),kaishanisa:n('inv'),taishoku:n('tai'),hataraku:n('work')}}
 $('make').onclick=async()=>{
   if(!S.name.trim()){cur=1;go(0);bad('qName',true);return}
   if(!okAge(S.age)||(!S.noSp&&!okAge(S.sp))){go(1);bad(okAge(S.age)?'qSp':'qAge',true);return}
