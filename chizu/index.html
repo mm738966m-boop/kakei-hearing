@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>入れるだけで、お金の地図｜fulfull</title>
-<meta name="description" content="年収は聞きません。ボタンを押していくだけで、これからのお金の地図のたたき台がその場で出ます。">
+<meta name="description" content="ボタンを押していくだけで、これからのお金の地図のたたき台がその場で出ます。">
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
@@ -88,7 +88,6 @@ table{width:100%;border-collapse:collapse;margin-top:10px;font-size:17px}th,td{p
 <section class="step on" data-n="はじめに">
 <div class="head"><img src="../mascot_invite.webp" alt=""><div><h1>入れるだけで、<br>お金の地図</h1></div></div>
 <p style="margin:6px 0">ボタンを押すだけ。5分ほどです。<br>最後に、地図のたたき台が出ます。</p>
-<p style="margin:6px 0"><b>年収はお聞きしません。</b><br>「わからない」でも進めます。</p>
 <div class="q" id="qName"><div class="t">お名前</div><div class="row"><input id="name" type="text" autocomplete="name" placeholder="山田 花子"></div><div class="msg">お名前を入れてください</div></div>
 <input type="text" id="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
 <div class="nav"><button class="btn main" type="button" data-go="1">はじめる</button></div>
@@ -102,8 +101,10 @@ table{width:100%;border-collapse:collapse;margin-top:10px;font-size:17px}th,td{p
 <div class="nav"><button class="btn" type="button" data-go="0">もどる</button><button class="btn main" type="button" data-go="2">つぎへ</button></div>
 </section>
 
-<section class="step" data-n="毎月のお金">
-<div class="head"><img src="../mascot_point.webp" alt=""><div><h2>毎月のお金</h2><p>だいたいの金額で大丈夫です。</p></div></div>
+<section class="step" data-n="収入と支出">
+<div class="head"><img src="../mascot_point.webp" alt=""><div><h2>収入と支出</h2><p>だいたいの金額で大丈夫です。</p></div></div>
+<div class="q" data-k="inc1" data-c="300,400,500,600,800,1000" data-u="万円"><div class="t">ご本人の年収（税込）</div><div class="hint">ボーナスも入れた、1年の合計です。<br>源泉徴収票の「支払金額」です。<br>自営業の方は、経費を引いた額を。</div></div>
+<div class="q" data-k="inc2" data-c="0,100,200,300,400,500" data-u="万円" hidden><div class="t">配偶者の方の年収（税込）</div><div class="hint">お仕事をしていなければ0で。</div></div>
 <div class="q" data-k="live" data-c="15,20,25,30,35,40" data-u="万円"><div class="t">毎月の生活費</div><div class="hint">家賃・住宅ローンはのぞいた金額です。<br>食費や車代から足し算もできます。</div></div>
 <button type="button" class="more" id="uchiBtn" aria-expanded="false">食費・車代などから足し算する ▼</button>
 <div class="q" id="uchi" hidden></div>
@@ -156,7 +157,7 @@ table{width:100%;border-collapse:collapse;margin-top:10px;font-size:17px}th,td{p
 </main>
 
 <script>
-const $=id=>document.getElementById(id),API='https://script.google.com/macros/s/AKfycbwT6yYMjkRQPLvWwQWJpJnn3a1cblQnkrD_PQYWxdf4ZW3Elwk5Z5ufIA5XQZlL-a-M/exec',KEY='ff_chizu_v1',VER='2026-12-13地図版';
+const $=id=>document.getElementById(id),API='https://script.google.com/macros/s/AKfycbwT6yYMjkRQPLvWwQWJpJnn3a1cblQnkrD_PQYWxdf4ZW3Elwk5Z5ufIA5XQZlL-a-M/exec',KEY='ff_chizu_v1',VER='2026-12-14地図版';
 const SONAE=[['shibo','もし亡くなったとき','家族が受け取るお金。生命保険など'],['nyuin','入院・手術をしたとき','医療保険など'],['gan','がん・大きな病気のとき','がん保険など'],['hatarake','病気やケガで長く働けないとき','収入の代わりになる保険など'],['rogo','老後のための備え','個人年金・NISA・iDeCo・投資信託など']];
 const UCHI=[['shokuhi','食費・日用品'],['kounetsu','光熱費・スマホ・ネット'],['kyoiku','塾・習い事・学校'],['kuruma','車・交通'],['sonota','そのほか']];
 const WISH=['わかりやすく、シンプルに','夫婦で一緒に管理したい','子どもの教育費','ゆとりのある老後','働けなくなったときの安心','家族に残すこと','旅行や趣味','早めに仕事を減らす','住まいのこと'];
@@ -191,7 +192,7 @@ function draw(kids){
   $('uchi').querySelectorAll('input').forEach(i=>{const v=S.u[i.dataset.u]||'';if(i.value!==v)i.value=v});
   if(kids)$('kids').innerHTML=S.kids.map((a,i)=>'<div class="kid"><input type="number" inputmode="numeric" min="0" max="40" data-i="'+i+'" value="'+esc(a)+'" aria-label="お子さま'+(i+1)+'の年齢"><span class="u">歳</span><button type="button" data-x="'+i+'">消す</button></div>').join('').replace(/data-x="0"/,'data-x="00"');
   document.querySelectorAll('.q[data-k]').forEach(q=>{const v=S.v[q.dataset.k]||'',i=q.querySelector('input'),t=v==='unk'?'':v;if(i.value!==t)i.value=t;q.querySelectorAll('.chips button').forEach(b=>b.classList.toggle('sel',b.dataset.v===v))});
-  document.querySelector('[data-k=jukyo]').hidden=!/loan|rent/.test(S.home);['loanEnd','bonus'].forEach(k=>document.querySelector('[data-k='+k+']').hidden=S.home!=='loan');$('juHint').hidden=S.home!=='loan';document.querySelector('[data-k=nen2]').hidden=S.noSp||S.sp==='';
+  document.querySelector('[data-k=jukyo]').hidden=!/loan|rent/.test(S.home);['loanEnd','bonus'].forEach(k=>document.querySelector('[data-k='+k+']').hidden=S.home!=='loan');$('juHint').hidden=S.home!=='loan';['nen2','inc2'].forEach(k=>document.querySelector('[data-k='+k+']').hidden=S.noSp||S.sp==='');
   const bo=bonus(),jm=num(S.v.jukyo);$('narasu').hidden=!(bo&&jm!==null);$('narasu').innerHTML='12か月でならすと、<b>月 約'+r1((jm||0)+bo/12)+'万円</b>です。<br>地図は、この金額で計算します。';
   $('home').querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b.dataset.v===S.home));
   $('sonae').querySelectorAll('.chips').forEach(c=>c.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',S.so[c.dataset.s]===b.dataset.v)));
@@ -265,7 +266,7 @@ const lev=(t,k,now,o)=>'<div class="lev"><b>'+t+'</b><div class="chips">'+o.map(
 function payload(){const m=model(),n=k=>S.v[k]==='unk'?undefined:(num(S.v[k])===null?undefined:S.v[k]),T=k=>S.v[k]==='unk'||!S.v[k]?'わからない':S.v[k];
   const so={y:'ある',n:'ない',q:'？'},HM={loan:'持ち家ローンあり',own:'持ち家ローンなし',rent:'賃貸',other:'社宅・実家など'};
   const later=[['chokin','chokin'],['inv','kaishanisa'],['dc','dc'],['tai','taishoku'],['work','hataraku'],['jukyo','jukyo'],['nen1','nenkin1'],['nen2','nenkin2']].filter(x=>S.v[x[0]]==='unk').map(x=>x[1]);
-  const memo=['【地図版】ご本人'+m.age+'歳／配偶者'+(m.two?m.sp+'歳':'なし')+'／お子さま'+(m.kids.length?m.kids.join('・')+'歳':'なし'),'生活費（住居費のぞく・月）'+T('live')+'／積立に回せる（月）'+T('left')+'／老後の生活費（月）'+T('old')+'／年金（月）ご本人'+T('nen1')+(m.two?'・配偶者'+T('nen2'):''),'住まい：'+(HM[S.home]||'—')+(S.home==='loan'?'（月'+T('jukyo')+'＋ボーナス払い年'+(S.v.bonus?T('bonus'):'—')+'／'+T('loanEnd')+'歳で完済）':''),'備え：'+SONAE.map(s=>s[1]+'='+(so[S.so[s[0]]]||'—')).join('／'),'大事：'+(S.wish.join('・')||'—'),'同意：'+VER,S.ask.trim()?'ひとこと：'+S.ask.trim():''].filter(Boolean).join('\n');
+  const memo=['【地図版】ご本人'+m.age+'歳／配偶者'+(m.two?m.sp+'歳':'なし')+'／お子さま'+(m.kids.length?m.kids.join('・')+'歳':'なし'),'年収（税込・年）ご本人'+T('inc1')+(m.two?'・配偶者'+T('inc2'):''),'生活費（住居費のぞく・月）'+T('live')+'／積立に回せる（月）'+T('left')+'／老後の生活費（月）'+T('old')+'／年金（月）ご本人'+T('nen1')+(m.two?'・配偶者'+T('nen2'):''),'住まい：'+(HM[S.home]||'—')+(S.home==='loan'?'（月'+T('jukyo')+'＋ボーナス払い年'+(S.v.bonus?T('bonus'):'—')+'／'+T('loanEnd')+'歳で完済）':''),'備え：'+SONAE.map(s=>s[1]+'='+(so[S.so[s[0]]]||'—')).join('／'),'大事：'+(S.wish.join('・')||'—'),'同意：'+VER,S.ask.trim()?'ひとこと：'+S.ask.trim():''].filter(Boolean).join('\n');
   return {name:S.name.trim(),website:$('website').value,memo,later,src:location.href.split(/[?#]/)[0],...S.u,jukyo:m.ju&&n('jukyo')!==undefined?String(m.ju):undefined,chokin:n('chokin'),dc:n('dc'),kaishanisa:n('inv'),taishoku:n('tai'),nenkin1:m.k1?undefined:String(r1(m.p1*12)),nenkin2:m.two&&!m.k2?String(r1(m.p2*12)):undefined,hataraku:n('work')}}
 $('make').onclick=async()=>{
   if(!S.name.trim()){cur=1;go(0);bad('qName',true);return}
