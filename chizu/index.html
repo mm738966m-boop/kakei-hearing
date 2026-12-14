@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>入れるだけで、お金の地図｜fulfull</title>
-<meta name="description" content="ボタンを押していくだけで、これからのお金の地図のたたき台がその場で出ます。">
+<title>お金の地図の、準備シート｜fulfull</title>
+<meta name="description" content="ボタンを押していくだけの、5分の入力シートです。この数字をもとにお金の地図を作り、Zoomで一緒に見ます。">
 <meta name="robots" content="noindex,nofollow">
 <meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
-<meta property="og:title" content="入れるだけで、お金の地図">
-<meta property="og:description" content="ボタンを押していくだけの、5分の入力シートです。入れ終わると、地図のたたき台がその場で出ます。">
-<meta property="og:image" content="https://go.fulfull.jp/kakei-hearing/chizu/og.png">
+<meta property="og:title" content="お金の地図の、準備シート">
+<meta property="og:description" content="ボタンを押していくだけの、5分の入力シートです。この数字をもとにお金の地図を作り、Zoomで一緒に見ます。">
+<meta property="og:image" content="https://go.fulfull.jp/kakei-hearing/chizu/og.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
@@ -59,26 +59,13 @@ button{font:inherit;cursor:pointer}
 .more{width:100%;margin:10px 0;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--teal);font-size:16px;font-weight:700;text-align:left}
 .detail{background:var(--soft);border-radius:10px;padding:10px 14px;margin-bottom:10px;color:var(--ink)}.detail p{margin:0 0 8px}.detail a{color:var(--teal)}
 .ck{display:flex;gap:10px;align-items:center;font-size:18px;font-weight:700;color:var(--ink)}.ck input{width:26px;height:26px;accent-color:var(--teal);flex:none}
-/* 地図 */
-.hero{background:linear-gradient(140deg,var(--teal),var(--deep));color:#fff;border-radius:22px;padding:22px 20px;margin-top:18px;display:grid;grid-template-columns:1fr 92px;gap:10px;align-items:end}
-.hero h1{margin:4px 0;font-size:27px;font-weight:900;line-height:1.4}.hero p{margin:0;font-size:17px}.hero img{width:92px}
-.tag{display:inline-block;background:var(--goldfill);color:#3a2a05;font-weight:900;font-size:16px;border-radius:99px;padding:2px 14px}
+/* 送信のあと */
 .card{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:18px 16px;margin-top:16px}
-.card h2{margin:0 0 4px;font-size:22px;font-weight:900;color:var(--deep);line-height:1.4}
-.tl{list-style:none;margin:12px 0 0;padding:0 0 0 22px;border-left:4px solid var(--line)}
-.tl li{position:relative;padding:0 0 14px}.tl li:last-child{padding:0}
-.tl li:before{content:"";position:absolute;left:-32px;top:8px;width:12px;height:12px;border-radius:50%;background:#fff;border:4px solid var(--teal)}
-.tl li.g:before{border-color:var(--goldfill)}
-.tl b{color:var(--deep)}.tl .y{font-size:16px;color:var(--ink2);font-weight:700;display:block;line-height:1.4}
-svg{display:block;width:100%;height:auto;margin-top:8px}
-.leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:16px;font-weight:700;margin-top:8px}.leg i{display:inline-block;width:24px;height:0;border-top:4px solid var(--teal);vertical-align:middle;margin-right:6px}.leg i.a{border-top:4px dashed #8AA0A4}
-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:17px}th,td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;font-weight:700}th:first-child,td:first-child{text-align:left;white-space:nowrap}th{font-size:16px;color:var(--ink2)}td:last-child{color:var(--teal);font-weight:900}
-.lev{margin-top:12px}.lev b{font-size:17px;color:var(--deep)}.lev .chips{margin-top:4px}.fix{color:var(--gold);font-size:16px;white-space:nowrap}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.m{border-radius:14px;padding:12px;background:var(--soft);line-height:1.45}.m b{display:block;font-size:18px;color:var(--deep)}.m span{font-size:16px;font-weight:700}
-.m.no{background:var(--goldbg);box-shadow:inset 0 0 0 1.5px var(--goldfill)}.m.no span{color:#7A560F}.m.q0{background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
-.note{font-size:16px;color:var(--ink2);margin:10px 0 0}
+.card h2{margin:0 0 4px;font-size:22px;font-weight:900;color:var(--deep);line-height:1.4}.card p{margin:6px 0}
+.tag{display:inline-block;background:var(--goldfill);color:#3a2a05;font-weight:900;font-size:16px;border-radius:99px;padding:2px 14px;margin-bottom:6px}
+.yoyaku{border:2px solid var(--goldfill)}a.btn{display:block;text-align:center;text-decoration:none;margin-top:14px}
 .ok{background:var(--goldbg);border:1.5px solid var(--goldfill);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:17px}
+.ok .btn{width:100%;margin-top:10px;font-size:17px}
 </style>
 </head>
 <body>
@@ -86,8 +73,8 @@ table{width:100%;border-collapse:collapse;margin-top:10px;font-size:17px}th,td{p
 <main class="wrap">
 
 <section class="step on" data-n="はじめに">
-<div class="head"><img src="../mascot_invite.webp" alt=""><div><h1>入れるだけで、<br>お金の地図</h1></div></div>
-<p style="margin:6px 0">ボタンを押すだけ。5分ほどです。<br>最後に、地図のたたき台が出ます。</p>
+<div class="head"><img src="../mascot_invite.webp" alt=""><div><h1>お金の地図の、<br>準備シート</h1></div></div>
+<p style="margin:6px 0">ボタンを押すだけ。5分ほどです。<br>この数字で、僕がお金の地図を作ります。<br>できた地図は、Zoomで一緒に見ましょう。</p>
 <div class="q" id="qName"><div class="t">お名前</div><div class="row"><input id="name" type="text" autocomplete="name" placeholder="山田 花子"></div><div class="msg">お名前を入れてください</div></div>
 <input type="text" id="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
 <div class="nav"><button class="btn main" type="button" data-go="1">はじめる</button></div>
@@ -146,13 +133,14 @@ table{width:100%;border-collapse:collapse;margin-top:10px;font-size:17px}th,td{p
 <button type="button" class="more" id="more" aria-expanded="false">くわしい内容を見る ▼</button>
 <div class="detail" id="detail" hidden><p><b>運営</b><br>fulfull株式会社　代表 森川 満章</p><p><b>見るのは</b><br>代表森川と、当社の担当スタッフだけです。<br>同意なくほかの会社へ渡すことはありません。</p><p><b>使っているAIについて（法律で決まっているお知らせ）</b><br>アメリカの会社のAI「Claude」（Anthropic, PBC）を使っています。<br>アメリカには国全体の個人情報保護の法律はなく、分野ごと・州ごとの法律で守られています。<br><a href="https://www.ppc.go.jp/enforcement/infoprovision/laws/offshore_report_america/" target="_blank" rel="noopener">個人情報保護委員会のページ</a></p><p style="margin:0"><b>お問い合わせ</b><br>fulfull0605@gmail.com</p></div>
 <label class="ck"><input type="checkbox" id="agree">内容を確認し、同意します</label><div class="msg">チェックを入れてください</div></div>
-<div class="nav"><button class="btn" type="button" data-go="4">もどる</button><button class="btn main" type="button" id="make">送って、地図を見る</button></div>
+<div class="nav"><button class="btn" type="button" data-go="4">もどる</button><button class="btn main" type="button" id="make">送信して、Zoomの予約へ</button></div>
 </section>
 
-<section class="step" data-n="お金の地図">
-<div class="ok" id="sent" hidden></div>
-<div id="map"></div>
-<button class="btn" type="button" id="edit" style="width:100%;margin-top:18px">数字を直す</button>
+<section class="step" data-n="Zoomの予約">
+<div class="head"><img src="../mascot_point.webp" alt=""><div><h2 id="doneT">送信できました</h2><p>次は、Zoomの日にちです。</p></div></div>
+<div class="ok" id="sent" role="status"></div>
+<div class="card yoyaku"><span class="tag">60分・無料</span><h2>お金の地図を、<br>Zoomで一緒に見ます</h2><p>入れていただいた数字で、<br>僕がお金の地図を作っておきます。<br>ご夫婦お二人でも、どうぞ。</p><a class="btn main" href="https://utage-system.com/event/2MvuENjeSpcj/register" target="_blank" rel="noopener">Zoomの日にちを選ぶ</a></div>
+<button class="btn" type="button" id="edit" style="width:100%;margin-top:18px">入力した内容を直す</button>
 </section>
 </main>
 
@@ -206,61 +194,12 @@ function go(n){
   if(n>0&&cur===0&&bad('qName',!S.name.trim()))return;
   if(n>1&&cur===1){if(bad('qAge',!okAge(S.age)))return;if(bad('qSp',!S.noSp&&!okAge(S.sp)))return}
   cur=n;steps.forEach((s,i)=>s.classList.toggle('on',i===n));[...$('prog').children].forEach((b,i)=>b.className=i<n?'done':i===n?'on':'');
-  $('sl').textContent=n===6?'お金の地図（たたき台）':(n+1)+' / 6　'+steps[n].dataset.n;scrollTo(0,0)}
+  $('sl').textContent=n===6?'さいごに、Zoomの予約':(n+1)+' / 6　'+steps[n].dataset.n;scrollTo(0,0)}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
 
-// ── 試算（金額は万円・年ごと）。分からない所は仮の数字で置く ──
-function model(){
-  const kari=[],g=(k,d,label)=>{const n=S.v[k]==='unk'?null:num(S.v[k]);if(n===null){kari.push(label);return d}return n};
-  const age=+S.age,two=!S.noSp&&S.sp!=='',sp=+S.sp;
-  const m={age,two,sp,kids:S.kids.filter(x=>x!=='').map(Number)};
-  m.live=g('live',two?25:18,'毎月の生活費');m.left=g('left',0,'毎月の積立に回せるお金');m.cash=g('chokin',0,'貯金');m.inv=g('inv',0,'NISA・投資');m.dc=g('dc',0,'iDeCo・企業型の年金');
-  m.work=Math.max(g('work',65,'何歳まで働くか'),age);m.old=g('old',two?28:20,'老後の生活費');m.tai=g('tai',0,'退職金');
-  m.ju=/loan|rent/.test(S.home)?r1(g('jukyo',0,'家賃・ローン')+bonus()/12):0;if(S.home==='loan'&&S.v.bonus==='unk')kari.push('ローンのボーナス払い');m.loanEnd=S.home==='loan'?g('loanEnd',65,'ローンが終わる年齢'):0;
-  const n1=num(S.v.nen1),n2=two?num(S.v.nen2):0;m.p1=n1===null?(two?15:14):n1;m.p2=n2===null?8:n2;m.k1=n1===null;m.k2=n2===null;m.kari=kari;return m}
-function sim(m,grow,r){ // grow＝毎月の分のうち育てる割合
-  let c=m.cash,v=m.inv+m.dc;const out=[{a:m.age,x:c+v}];
-  for(let t=0;m.age+t<95;t++){const a=m.age+t,f=Math.pow(1.02,t),fp=Math.pow(1.012,t);
-    c*=1.003;v*=1+r/100;
-    if(a<m.work){c+=m.left*12*(1-grow);v+=m.left*12*grow}
-    else{let need=m.old*12*f;if(S.home==='loan'&&a<m.loanEnd)need+=m.ju*12;
-      if(a>=65)need-=m.p1*12*fp;if(m.two&&m.sp+t>=65)need-=m.p2*12*fp;c-=need}
-    if(a===m.work)c+=m.tai;
-    m.kids.forEach(k=>{if(k+t>=18&&k+t<22)c-=110*f});
-    if(c<300&&v>0){const mv=Math.min(v,300-c);v-=mv;c+=mv}
-    if(c+v<=0){c=0;v=0}
-    out.push({a:a+1,x:c+v})}
-  return out}
-const nk=(v,k)=>'月'+v+'万円'+(k?'（仮）':'')+'で計算しています';
-const man=n=>{n=Math.round(n/10)*10;return n>=10000?Math.floor(n/10000)+'億'+(n%10000?(n%10000).toLocaleString()+'万':'')+'円':n.toLocaleString()+'万円'};
-function chart(A,B,m){const W=600,H=330,L=64,R=14,T=16,Bm=44,x0=m.age,x1=95,mx=Math.max(100,...A.map(p=>p.x),...B.map(p=>p.x));
-  const st=[50,100,200,500,1000,2000,2500,5000,10000,20000,50000,100000].find(s=>mx/s<=4.5)||200000,top=Math.ceil(mx/st)*st;
-  const X=a=>L+(a-x0)/(x1-x0)*(W-L-R),Y=v=>T+(1-v/top)*(H-T-Bm),P=d=>d.map((p,i)=>(i?'L':'M')+X(p.a).toFixed(1)+' '+Y(p.x).toFixed(1)).join('');
-  let s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="年齢ごとの使えるお金の推移">';
-  for(let v=0;v<=top;v+=st)s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#D5E4E6"/><text x="'+(L-8)+'" y="'+(Y(v)+6)+'" text-anchor="end" font-size="18" fill="#4A6468">'+(v>=10000?v/10000+'億':v.toLocaleString())+'</text>';
-  for(let a=Math.ceil(x0/10)*10;a<=90;a+=10)s+='<text x="'+X(a)+'" y="'+(H-14)+'" text-anchor="middle" font-size="19" font-weight="700" fill="#4A6468">'+a+'歳</text>';
-  if(m.work>x0)s+='<line x1="'+X(m.work)+'" x2="'+X(m.work)+'" y1="'+T+'" y2="'+(H-Bm)+'" stroke="#D9A441" stroke-width="2" stroke-dasharray="3 5"/>';
-  return s+'<path d="'+P(A)+'" fill="none" stroke="#8AA0A4" stroke-width="4" stroke-dasharray="9 7"/><path d="'+P(B)+'" fill="none" stroke="#0E7C86" stroke-width="5" stroke-linejoin="round"/></svg>'}
-function render(){
-  const m=model(),A=sim(m,0,0),B=sim(Object.assign({},m,{left:m.left+add,work:m.work+more}),.5,rate),at=(d,a)=>{const p=d.find(q=>q.a===a);return !p?'—':p.x<10?'<span class="fix">整える所</span>':man(p.x)},Y=new Date().getFullYear(),ev=[[m.age,'いま','ここから始まります',0]];
-  m.kids.forEach((k,i)=>{const n=m.kids.length>1?(i+1)+'人目のお子さま':'お子さま';if(k<=15)ev.push([m.age+15-k,n+'が高校へ','学費が少しずつ増えるころ',0]);if(k<=18)ev.push([m.age+18-k,n+'が18歳','進学なら、学費がいちばんかかる4年間',1]);else if(k<22)ev.push([m.age,n+'が在学中のころ','学費がかかる時期',1])});
-  if(S.home==='loan'&&m.loanEnd>m.age)ev.push([m.loanEnd,'住宅ローンが終わる','毎月の出費が軽くなります',0]);
-  if(m.work>m.age)ev.push([m.work,'お仕事のひと区切り',m.tai?'退職金 '+man(m.tai)+'を受け取るころ':'暮らし方が変わるころ',1]);
-  if(m.age<65)ev.push([65,'ご本人の年金が始まる',nk(m.p1,m.k1),0]);
-  if(m.two&&m.sp<65)ev.push([m.age+65-m.sp,'配偶者の方の年金が始まる',nk(m.p2,m.k2),0]);
-  ev.sort((a,b)=>a[0]-b[0]);
-  const marks=[65,75,85,95].filter(a=>a>m.age),st={y:['','ある'],n:['no','これから考える'],q:['q0','次回いっしょに確認']};
-  const todo=[];if(SONAE.some(s=>S.so[s[0]]==='y'))todo.push('いまの備えの中身（証券があれば、お手元に）');if(SONAE.some(s=>!S.so[s[0]]||S.so[s[0]]==='q'))todo.push('「？」だった備えがあるかどうか');if(m.k1||m.k2)todo.push('年金の見込み額（ねんきん定期便があれば、お手元に）');if(m.kari.length)todo.push('仮の数字で置いた所：'+m.kari.join('、'));if(m.kids.some(k=>k<18))todo.push('お子さまの進学のイメージ');
-  $('map').innerHTML='<div class="hero"><div><span class="tag">たたき台</span><h1><span style="display:inline-block">'+esc(S.name.trim())+'</span><span style="display:inline-block">さんの</span><br>お金の地図</h1><p>'+(S.wish.length?'大事にしたいこと<br><b>'+S.wish.map(esc).join('・')+'</b>':'ここから一緒に仕上げていきます。')+'</p></div><img src="../mascot_point.webp" alt=""></div>'
-  +'<div class="card"><h2>これからの道のり</h2><ul class="tl">'+ev.map(e=>'<li class="'+(e[3]?'g':'')+'"><span class="y">'+(Y+e[0]-m.age)+'年ごろ・ご本人'+e[0]+'歳</span><b>'+e[1]+'</b><br>'+e[2]+'</li>').join('')+'</ul></div>'
-  +'<div class="card"><h2>使えるお金の、これから</h2><p class="hint">貯金と投資の合計です（万円）。<br>下のボタンを押すと、緑の線が動きます。</p>'+chart(A,B,m)+'<div class="leg"><span><i class="a"></i>いまのまま</span><span><i></i>少し整えた場合</span></div>'+lev('毎月の積立をふやす','add',add,[[0,'そのまま'],[2,'＋2万円'],[4,'＋4万円']])+lev('働く期間をのばす','more',more,[[0,'そのまま'],[3,'＋3年'],[5,'＋5年']])+lev('育つ速さ（年）','rate',rate,[[1,'1%'],[3,'3%'],[5,'5%']])
-  +'<table><tr><th>年齢</th><th>いまのまま</th><th>少し整えた場合</th></tr>'+marks.map(a=>'<tr><td>'+a+'歳</td><td>'+at(A,a)+'</td><td>'+at(B,a)+'</td></tr>').join('')+'</table><p class="note">「少し整えた場合」は、毎月の積立の半分を投資で育てた計算です。<br>「整える所」は、この数字のままだと貯えが足りなくなる年です。<br>どこを整えるとよいかは、次回いっしょに見ます。</p></div>'
-  +(()=>{const p=r1(m.p1+m.p2),d=r1(m.old-p),row=(a,b)=>'<tr><td>'+a+'</td><td>'+b+'</td></tr>',k=x=>x?'（仮）':'';return '<div class="card"><h2>老後の、毎月のお金</h2><p class="hint">'+(m.two?'お二人とも':'')+'年金が始まったあとの、1か月です。<br>いまの物価で考えています。</p><table>'+row('ご本人の年金'+k(m.k1),m.p1+'万円')+(m.two?row('配偶者の年金'+k(m.k2),m.p2+'万円'):'')+row('毎月の生活費'+k(num(S.v.old)===null),m.old+'万円')+'</table><p class="ok">'+(d>0?'毎月 <b>約'+d+'万円</b>を、貯えから使っていく計算です。':'毎月の生活費は、年金でまかなえる計算です。')+'</p></div>'})()
-  +'<div class="card"><h2>いまの備えの地図</h2><div class="grid">'+SONAE.map(s=>{const z=st[S.so[s[0]]||'q'];return '<div class="m '+z[0]+'"><b>'+s[1]+'</b><span>'+z[1]+'</span></div>'}).join('')+'</div></div>'
-  +'<div class="card"><h2>次回、一緒に見ること</h2><ul style="margin:8px 0 0;padding-left:1.2em">'+todo.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>'
-  +'<p class="note">この地図は、入れていただいた数字からの目安です。<br>将来の金額をお約束するものではありません。<br>投資は値下がりして、元の金額を下回ることもあります。<br>置いた前提：物価は年2%上がる／預金の金利は年0.3%（「いまのまま」の投資分は増減なし）／年金は'+(m.two?'ご本人 月'+m.p1+'万円'+(m.k1?'（仮）':'')+'・配偶者の方 月'+m.p2+'万円'+(m.k2?'（仮）':''):'月'+m.p1+'万円'+(m.k1?'（仮）':''))+'、65歳から／進学の費用は1人 年110万円を4年間（仮）／税金や手数料は入れていません。</p><p class="note">作成：fulfull株式会社</p>';
-  $('map').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;const v=+b.dataset.r;if(b.dataset.l==='rate')rate=v;else if(b.dataset.l==='add')add=v;else more=v;const y=scrollY;render();scrollTo(0,y)}}
-const lev=(t,k,now,o)=>'<div class="lev"><b>'+t+'</b><div class="chips">'+o.map(x=>'<button type="button" data-l="'+k+'" data-r="'+x[0]+'" class="'+(x[0]===now?'sel':'')+'">'+x[1]+'</button>').join('')+'</div></div>';
+// 送る数字をまとめる（地図はここでは作らない。森川用の tsukuru ページで作る）
+function model(){const two=!S.noSp&&S.sp!=='',n1=num(S.v.nen1),n2=num(S.v.nen2),j=num(S.v.jukyo);
+  return {age:+S.age,two,sp:+S.sp,kids:S.kids.filter(x=>x!=='').map(Number),ju:/loan|rent/.test(S.home)&&j!==null?r1(j+bonus()/12):0,p1:n1,p2:n2,k1:n1===null,k2:n2===null}}
 
 // 送信：家計の入力シートと同じ受け口。専用の列がない項目は「ひとこと」に入れる
 function payload(){const m=model(),n=k=>S.v[k]==='unk'?undefined:(num(S.v[k])===null?undefined:S.v[k]),T=k=>S.v[k]==='unk'||!S.v[k]?'わからない':S.v[k];
@@ -272,10 +211,14 @@ $('make').onclick=async()=>{
   if(!S.name.trim()){cur=1;go(0);bad('qName',true);return}
   if(!okAge(S.age)||(!S.noSp&&!okAge(S.sp))){go(1);bad(okAge(S.age)?'qSp':'qAge',true);return}
   if(bad('qAgree',!$('agree').checked))return;
-  const b=$('make'),p=payload();b.disabled=true;b.textContent='地図を描いています…';let h;
-  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)}),j=await r.json();if(!j.ok)throw 0;h='受け取りました。<br>ありがとうございます。<br>受付番号：<b>'+esc(j.no)+'</b>'}
-  catch(e){h='地図はできましたが、送信がうまくいきませんでした。<br>お手数ですが、この画面のスクリーンショットをLINEで送ってください。'}
-  b.disabled=false;b.textContent='送って、地図を見る';$('sent').innerHTML=h;$('sent').hidden=false;render();go(6)};
+  const b=$('make'),p=payload();b.disabled=true;b.textContent='送信しています…';let ok=false;
+  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)}),j=await r.json();if(!j.ok)throw 0;ok=true;$('sent').innerHTML='ありがとうございます。<br>受付番号：<b>'+esc(j.no)+'</b>'}
+  catch(e){$('sent').innerHTML='送信がうまくいきませんでした。<br>もう一度お試しください。<br>それでもだめなら、内容をコピーして、<br>LINEで送ってください。<button type="button" class="btn main" id="again">もう一度送信する</button><button type="button" class="btn" id="copy">内容をコピーする</button>';
+    $('again').onclick=()=>$('make').click();$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(plain(p));$('copy').textContent='コピーしました'}catch(e){$('copy').textContent='コピーできませんでした'}}}
+  $('doneT').textContent=ok?'送信できました':'あと少しです';document.querySelector('.yoyaku').hidden=!ok;
+  b.disabled=false;b.textContent='送信して、Zoomの予約へ';go(6)};
+// 送信できなかったときにLINEで送ってもらう文（通知メールと同じ形。tsukuru でそのまま読める）
+const plain=p=>['お名前：'+p.name,...[['jukyo','住居費（月）'],['chokin','貯金'],['dc','確定拠出年金'],['kaishanisa','NISA・投資'],['taishoku','退職金見込み'],['hataraku','働く予定（歳）']].filter(x=>p[x[0]]!==undefined).map(x=>x[1]+'：'+p[x[0]]+(x[0]==='hataraku'?'歳':'万円')),'ひとこと：'+p.memo].join('\n');
 $('edit').onclick=()=>go(1);
 try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&o.v)S=Object.assign(S,o)}catch(e){}
 draw(true);go(0);
